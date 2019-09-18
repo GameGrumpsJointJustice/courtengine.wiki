@@ -11,7 +11,7 @@ Make sure your Love2D application is in your /Applications/ folder, and add the 
 alias love="/Applications/love.app/Contents/MacOS/love"
 ```
 
-Then, run the following to start from the beginning (while cd'ed into the root folder):
+Then, run the following to start the game from the beginning (while terminal is in the directory of the main.lua file):
 
 ```
 love .
