@@ -17,10 +17,43 @@ Then, run the following to start the game from the beginning (while terminal is 
 love .
 ```
 
+## Tips for running via Command Prompt on Windows
+Locate where you installed Love2D (`love.exe`); it typically defaults to `C:\Program Files\LOVE\`.
 
-When running in the command line, there are optional arguments that you can pass in that may be useful for testing the game.
+#### Option 1: The Tedious Way aka "I'm not touching my environment variables"
+`cd` into whichever directory contains the game files.
 
-For example, you can pass in a script file as an argument to test it out directly:
+To run the game from the beginning:
+```
+[path to love.exe] .
+```
+If there is whitespace in your path, you **must** wrap it in quotation marks.
+
+For example, if `love.exe` is in the default directory, the command would be:
+```
+"C:\Program Files\Love\love.exe" .
+```
+
+#### Option 2: Adding Love2D to your Environment Variables
+From the start menu, search for `environment variables` and select the option that says `Edit the system environment variables`. 
+
+A small "System Properties" window will pop up. Click on the button towards the bottom of the window that says `Environment Variables...`. Another window will pop up.
+
+In the top box labeled `User variables for [your username]` highlight (by clicking on) the variable named `Path`, then click the `Edit...` button directly below the box.
+
+Click the `New` button and enter the path to the Love2D directory you located earlier (`C:\Program Files\LOVE\` by default). Press the enter key then close all the small windows by clicking `OK`.
+
+Now in Command Prompt, `cd` into whichever directory contains the game files.
+
+To run the game from the beginning:
+```
+love .
+```
+
+## Optional Arguments
+When running in the command line, there are optional arguments that you can pass in that may be useful for testing the game. Please note that even on Windows, when passing the path to the script file, you must still use forward slashes `/`.
+
+For example, on you can pass in a script file as an argument to test it out directly:
 
 ```
 love . script "scripts/[scriptname].script"
