@@ -51,7 +51,7 @@ love .
 ```
 
 ## Optional Arguments
-When running in the command line, there are optional arguments that you can pass in that may be useful for testing the game. Please note that even on Windows, when passing the path to the script file, you must still use forward slashes `/`.
+When running in the command line, there are optional arguments that you can pass in that may be useful for testing the game. Please note that even on Windows, when passing the path to the script file, you must still use forward slashes `/`. It's also possible to pass in `debug` as an argument to cause the scroll speed of text to be increased by a factor of 8. e.g. `love . debug`.
 
 For example, on you can pass in a script file as an argument to test it out directly:
 
