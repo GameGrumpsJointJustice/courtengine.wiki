@@ -15,7 +15,17 @@ A script is currently expected to end with `END_SCENE`, to notify the Game Engin
 The following commands are supported for controlling the background displayed during the game.
 
     JUMPCUT [backgroundFileName]
-    
+    CLEAR_LOCATION
+
+Note that `backgroundFileName` is expected to correspond with a PNG file name in `/backgrounds`, e.g.:
+
+    JUMPCUT LOBBY
+    // This will display the /backgrounds/lobby.png image as the background
+
+For convenience, we support both of the following options for switching to a black background, with the only current difference being the transition.
+
+    JUMPCUT BLACK_SCREEN
+    FADE_TO_BLACK
 
 ### Music
 
@@ -42,6 +52,12 @@ Note that `sfxFileName` is expected to correspond with a WAV file name in `/soun
     SFX lightbulb
     // This will play /sounds/lightbulb.wav
 
+### Misc Effects
+
+At any point, the following commands may also be called for effect:
+
+    SCREEN_SHAKE
+    WAIT [number of seconds to pause for]
 
 ## Initialization
 
