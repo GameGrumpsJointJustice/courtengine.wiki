@@ -1,4 +1,4 @@
-## Background
+## Intro
 
 The script for a trial is formatted as a `.script` text file containing only the following:
 
