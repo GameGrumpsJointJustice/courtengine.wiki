@@ -42,13 +42,17 @@ If you want to make a specific phrase a color, and not an entire dialogue box, y
 More colors can be added on request.
 
 Example:
+
     "Our school had a saying: $q%1When something smells, it's usually the Butz.%0$q"
 
 ## Exceptions
 
 * Because the entire dialogue is wrapped in quotation marks already, use `$q` when you need to display `"` within the text
 * Use ` to display an open quotation mark.
-
+* Use # to break the dialogue into another line.
+** This means we currently do not support showing `#` within dialogue, but a shortcut can be added on request.
+* `&` is currently not supported by the engine, but can be supported by adding the character into the font sheet.
+* **The game will crash if the dialogue is too long for the box.**
 
 ## Switch background and also trigger dialogue from the character assigned to that location
 
@@ -61,4 +65,3 @@ Example:
 
     SPEAK_FROM COURT_WITNESS
         "time for a cross examination!"
-
