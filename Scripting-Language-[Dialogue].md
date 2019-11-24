@@ -54,7 +54,14 @@ Example:
 * `&` is currently not supported by the engine, but can be supported by adding the character into the font sheet.
 * **The game will crash if the dialogue is too long for the box.**
 
-## Switch background and also trigger dialogue from the character assigned to that location
+## Shortcuts
+
+## Use Blue text (e.g. for thinking dialogue)
+
+    THINK [characterName]
+        "[dialogue]"
+
+## Switch background and speak as character assigned to that location
 
 This function is just JUMPCUT and SPEAK combined into one, because it can be tedious writing both every time.
 
