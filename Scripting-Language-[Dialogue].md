@@ -1,0 +1,64 @@
+## Trigger dialogue from the narrator
+
+Dialogue from the narrator will not have a character name associated in the top left, and will be displayed in green with the typewriter sound effect.
+
+    TYPEWRITER
+        "[dialogue]"
+
+Example:
+
+    TYPEWRITER
+        "August 3rd, 9:47AM#District Court#Defendant Lobby No. 2"
+
+## Trigger dialogue from a specific character
+
+Dialogue from a character will have that character's name in the top left, and will be displayed in white by default. While speaking, the voice SFX for the gender associated with the character will be played, and the "[currentPoseName]Talking.png" spritesheet will be used for the character.
+
+    SPEAK [characterName] [color?]
+        "[dialogue]"
+    
+        characterName - The characterName of the character speaking
+        color - An optional color parameter that indicates what color should be used for this dialogue box.
+                If this is omitted, the dialogue will be white.
+                Current options: White, Red, Blue, Ltblue, Green. (More can be added on request)
+        dialogue - The dialogue spoken
+
+Example:
+
+    SPEAK ??? GREEN
+        "(It's over!)"
+
+    SPEAK Judge
+        "Now starting a trial."
+
+## Colors
+
+If you want to make a specific phrase a color, and not an entire dialogue box, you can do so with the following commands:
+
+    "Something %1Red Text%0"
+    "Something %2Green Text%0"
+    "Something %3Blue Text%0"
+
+More colors can be added on request.
+
+Example:
+    "Our school had a saying: $q%1When something smells, it's usually the Butz.%0$q"
+
+## Exceptions
+
+* Because the entire dialogue is wrapped in quotation marks already, use `$q` when you need to display `"` within the text
+* Use ` to display an open quotation mark.
+
+
+## Switch background and also trigger dialogue from the character assigned to that location
+
+This function is just JUMPCUT and SPEAK combined into one, because it can be tedious writing both every time.
+
+    SPEAK_FROM [backgroundFileName]
+        "[dialogue]"
+
+Example:
+
+    SPEAK_FROM COURT_WITNESS
+        "time for a cross examination!"
+
