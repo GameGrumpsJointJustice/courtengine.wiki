@@ -56,12 +56,12 @@ Example:
 
 ## Shortcuts
 
-## Use Blue text (e.g. for thinking dialogue)
+### Use Blue text (e.g. for thinking dialogue)
 
     THINK [characterName]
         "[dialogue]"
 
-## Switch background and speak as character assigned to that location
+### Switch background and speak as character assigned to that location
 
 This function is just JUMPCUT and SPEAK combined into one, because it can be tedious writing both every time.
 
