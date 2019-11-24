@@ -6,12 +6,7 @@ The script for a trial is formatted as a `.script` text file containing only the
 * Indented lines containing parameters for the previous command
 * Comment lines beginning with `//`, which are ignored by the engine.
 
-Additionally, whenever you see `[location]` below, it may be one of the following:
-- COURT_DEFENSE
-- COURT_PROSECUTION
-- COURT_JUDGE
-- COURT_WITNESS
-- COURT_ASSISTANT
+A script is currently expected to end with `END_SCENE`, to notify the Game Engine to go to the next script.
 
 ## Initialization
 
@@ -19,35 +14,44 @@ The following *must* be configured prior to their use.
 
 ### Characters
 
-Characters must first be initialized with `CHARACTER_INITIALIZE` before used. `CHARACTER_INITIALIZE` requires a name and a folder location for their poses and animation assets.
-
-`CHARACTER_INITIALIZE_POSE` is used to initialize poses to characters, so they can be posed accordingly.
+Characters must first be initialized with `CHARACTER_INITIALIZE` before used.
 
 ```
-CHARACTER_INITIALIZE [name] [folder location]
-CHARACTER_INITIALIZE_POSE [name] [pose]
+CHARACTER_INITIALIZE [characterName] [folderName] [gender]
+
+    characterName - The name that this character will be called in other commands
+    folderName - The name of the folder within `/characters` that contains the spritesheets for this character
+    gender - The voice SFX that should be played during the talk animation. Current options: Male, Female.
 ```
-
-`CHARACTER_LOCATION` will set characters to a specific background, so when you cut to that background they are there
-
-    CHARACTER_LOCATION [name] [location]
-
 
 Example:
 
-    CHARACTER_INITIALIZE Phoenix characters/phoenix
-    CHARACTER_INITIALIZE_POSE Phoenix Point
-    CHARACTER_LOCATION Phoenix COURT_DEFENSE
+    CHARACTER_INITIALIZE arin arin
+
+####
 
 ### Evidence
 
-    EVIDENCE_INITIALIZE [internal name] [external name] [description] [asset file]
-    COURT_RECORD_ADD [internal name]
+Evidence must first be initialized with `EVIDENCE_INITIALIZE` before used.
 
+```
+EVIDENCE_INITIALIZE [evidenceName] [evidenceDisplayName] [description] [fileLocation]
+    evidenceName - The name that this evidence will be called in other commands
+    evidenceDisplayName - The name this piece of evidence will be shown with in Court Records
+    description - The description that should appear in Court Records
+    fileLocation - Where the engine should look to find the PNG for this evidence
+```
 Example:
 
     EVIDENCE_INITIALIZE BrokenWineGlass "Broken Wine Glass" "It's sharp and pointy, useful for murder." evidence/broken_wine_glass.png
-    COURT_RECORD_ADD BrokenWineGlass
+
+After initialization, evidence can be added to the Court Records UI with the following:
+
+    COURT_RECORD_ADD EVIDENCE [evidenceName]
+
+Example:
+
+    COURT_RECORD_ADD EVIDENCE BrokenWineGlass
 
 ## Cross-Examination and Definitions
 
@@ -174,9 +178,13 @@ Example:
 
     PLAY_MUSIC TRIAL
 
+### Stop all music
+
+    STOP_MUSIC
+
 ### Switch Characters
 
-    JUMPCUT [location]
+    JUMPCUT [backgroundFileName]
 
 ### Trigger dialogue from a specific character
 
@@ -192,7 +200,7 @@ Example:
 ### Switch Characters and also trigger dialogue from the character assigned to that location
 This function is just JUMPCUT and SPEAK combined into one, because it can be tedious writing both every time.
 
-    SPEAK_FROM [location]
+    SPEAK_FROM [backgroundFileName]
         "[dialogue]"
 
 Example:
