@@ -1,0 +1,111 @@
+## Background
+
+The script for a trial is formatted as a `.script` text file containing only the following:
+
+* Non-indented lines beginning with commands, which appear fully capitalized
+* Indented lines containing parameters for the previous command
+* Comment lines beginning with `//`, which are ignored by the engine.
+
+A script is currently expected to end with `END_SCENE`, to notify the Game Engine to go to the next script.
+
+## Setting the Scene
+
+### Background
+
+The following commands are supported for controlling the background displayed during the game.
+
+    JUMPCUT [backgroundFileName]
+    
+
+### Music
+
+The following commands are supported for controlling the music played during the game.
+
+    PLAY_MUSIC [musicFileName]
+    STOP_MUSIC
+
+Note that `musicFileName` is expected to correspond with an MP3 file name in `/music`, e.g.:
+ 
+    PLAY_MUSIC PRELUDE
+    // This will play /music/prelude.mp3
+
+If PLAY_MUSIC is called when the song is already playing, it will not be interrupted. To restarted a song, call `STOP_MUSIC` first.
+
+### Sound Effects
+
+The following commands are supported for playing a sound effect during the game.
+    
+    SFX [sfxFileName]
+
+Note that `sfxFileName` is expected to correspond with a WAV file name in `/sounds`, e.g.:
+
+    SFX lightbulb
+    // This will play /sounds/lightbulb.wav
+
+
+## Initialization
+
+The following *must* be configured prior to their use.
+
+### Characters
+
+Characters must first be initialized with `CHARACTER_INITIALIZE` before used.
+
+```
+CHARACTER_INITIALIZE [characterName] [folderName] [gender]
+
+    characterName - The name that this character will be called in other commands
+    folderName - The name of the folder within `/characters` that contains the spritesheets for this character
+    gender - The voice SFX that should be played during the talk animation. Current options: Male, Female.
+```
+
+Example:
+
+    CHARACTER_INITIALIZE Arin arin MALE
+
+### Profiles
+
+Profiles must first be initialized with `PROFILE_INITIALIZE` before used.
+
+```
+EVIDENCE_INITIALIZE [profileName] [profileDisplayName] [age] [description] [fileLocation]
+    profileName - The name that this evidence will be called in other commands
+    profileDisplayName - The name this profile will be shown with in Court Records
+    age - The age of the character associated with the profile
+    description - The description that should appear in Court Records
+    fileLocation - Where the engine should look to find the PNG for this profile
+```
+Example:
+
+    PROFILE_INITIALIZE Mia "Mia Fey" 27 "Chief Attorney at Fey & Co. My boss, and a very good defense attorney." profiles/mia.png
+
+After initialization, profiles can be added to the Court Records UI with the following:
+
+    COURT_RECORD_ADD PROFILES [profileName]
+
+Example:
+
+    COURT_RECORD_ADD PROFILES Mia
+
+### Evidence
+
+Evidence must first be initialized with `EVIDENCE_INITIALIZE` before used.
+
+```
+EVIDENCE_INITIALIZE [evidenceName] [evidenceDisplayName] [description] [fileLocation]
+    evidenceName - The name that this evidence will be called in other commands
+    evidenceDisplayName - The name this piece of evidence will be shown with in Court Records
+    description - The description that should appear in Court Records
+    fileLocation - Where the engine should look to find the PNG for this evidence
+```
+Example:
+
+    EVIDENCE_INITIALIZE BrokenWineGlass "Broken Wine Glass" "It's sharp and pointy, useful for murder." evidence/broken_wine_glass.png
+
+After initialization, evidence can be added to the Court Records UI with the following:
+
+    COURT_RECORD_ADD EVIDENCE [evidenceName]
+
+Example:
+
+    COURT_RECORD_ADD EVIDENCE BrokenWineGlass
