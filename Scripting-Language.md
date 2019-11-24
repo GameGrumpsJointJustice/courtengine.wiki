@@ -26,9 +26,31 @@ CHARACTER_INITIALIZE [characterName] [folderName] [gender]
 
 Example:
 
-    CHARACTER_INITIALIZE arin arin
+    CHARACTER_INITIALIZE Arin arin MALE
 
-####
+### Profiles
+
+Profiles must first be initialized with `PROFILE_INITIALIZE` before used.
+
+```
+EVIDENCE_INITIALIZE [profileName] [profileDisplayName] [age] [description] [fileLocation]
+    profileName - The name that this evidence will be called in other commands
+    profileDisplayName - The name this profile will be shown with in Court Records
+    age - The age of the character associated with the profile
+    description - The description that should appear in Court Records
+    fileLocation - Where the engine should look to find the PNG for this profile
+```
+Example:
+
+    PROFILE_INITIALIZE Mia "Mia Fey" 27 "Chief Attorney at Fey & Co. My boss, and a very good defense attorney." profiles/mia.png
+
+After initialization, profiles can be added to the Court Records UI with the following:
+
+    COURT_RECORD_ADD PROFILES [profileName]
+
+Example:
+
+    COURT_RECORD_ADD PROFILES Mia
 
 ### Evidence
 
