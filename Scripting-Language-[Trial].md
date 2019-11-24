@@ -22,6 +22,16 @@ Example:
         GAME_OVER
     END_DEFINE
 
+### Raise an objection
+[name] is who is objecting.
+
+    OBJECTION [name]
+
+### Yell "hold it!"
+[name] is who is yelling it.
+
+    HOLD_IT [name]
+
 ### Cross Examination "Presses"
 
 The Cross Examination phase of the game requires a "Press" to be defined for each statement given by the witness.
