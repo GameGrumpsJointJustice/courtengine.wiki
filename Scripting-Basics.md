@@ -32,7 +32,9 @@ If the player has reached a point where the game should be over, this command wi
         [definitionScript]
     END_DEFINE
 
-Various commands in the game engine will support using a pre-defined script block to trigger a different part of a script when something happens. Currently those commands/features include:
+Various commands in the game engine will support using a pre-defined script block to trigger a different part of a script when something happens. In each of these cases, the block must start with `DEFINE`, end with `END_DEFINE`, and have a unique `definitionName` for the other command to reference them by.
+
+The commands that definitions are typically used for:
 
 * [Dialogue Choices](https://github.com/GameGrumpsJointJustice/courtengine/wiki/Scripting-Dialogue#choices)
 * [Court Examination Presses](https://github.com/GameGrumpsJointJustice/courtengine/wiki/Scripting-Trials#define-presses)
