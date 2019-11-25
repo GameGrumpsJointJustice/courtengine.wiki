@@ -26,6 +26,17 @@ This must be the last command in a `.script` file, to notify the Game Engine to 
 
 If the player has reached a point where the game should be over, this command will bring them to that flow. Currently, this just quits the game.
 
+## Game Definitions
+
+    DEFINE [definitionName]
+        [definitionScript]
+    END_DEFINE
+
+Various commands in the game engine will support using a pre-defined script block to trigger a different part of a script when something happens. Currently those commands/features include:
+
+* [Dialogue Choices](https://github.com/GameGrumpsJointJustice/courtengine/wiki/Scripting-Dialogue#choices)
+* [Court Examination Presses](https://github.com/GameGrumpsJointJustice/courtengine/wiki/Scripting-Trials#define-presses)
+
 ## Setting the Scene
 
 ### Background
