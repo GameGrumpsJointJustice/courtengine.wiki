@@ -6,6 +6,8 @@ The script for a trial is formatted as a `.script` text file containing only the
 * Indented lines containing parameters for the previous command
 * Comment lines beginning with `//`, which are ignored by the engine.
 
+A script is expected to start with `SET_SCENE_TYPE [sceneType]` to designate what type of scene it should be. Current options are either INVESTIGATION or TRIAL.
+
 A script is currently expected to end with `END_SCENE`, to notify the Game Engine to go to the next script.
 
 ## Setting the Scene
