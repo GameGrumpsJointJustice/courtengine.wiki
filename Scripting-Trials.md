@@ -67,7 +67,13 @@ Example:
     SHOUT Edgeworth Holdit
 
 
-### Cross Examination "Presses"
+### Issue Penalty
+
+This command will issue a penalty to the player, deducting 1 from the total penalties allowed. If the player reaches 0, the `TRIAL_FAIL` definition will automatically be run (so it must be defined before this can happen in the game).
+
+    ISSUE_PENALTY
+
+### Define Presses
 
 The Cross Examination phase of the game requires a "Press" to be defined for each statement given by the witness.
 
@@ -103,7 +109,7 @@ Example:
 
 **Note**: The "Press" actions should end with the camera on the court witness, so that the cross examination should continue.
 
-### Cross Examination Presenting Evidence
+### Presenting Evidence
 
 Presenting the wrong evidence will warrant a penalty, and this action is defined as follows:
 
