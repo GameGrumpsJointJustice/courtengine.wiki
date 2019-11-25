@@ -73,6 +73,15 @@ This command will issue a penalty to the player, deducting 1 from the total pena
 
     ISSUE_PENALTY
 
+### Add Evidence to Court Records
+
+The `COURT_RECORD_ADD EVIDENCE [evidenceName]` command will add evidence to the player's inventory to be viewable from Court Records UI. However, this will be done "silently", AKA without informing the player of the change.
+
+To add the item along with the corresponding animation, use the following command instead:
+
+   COURT_RECORD_ADD_ANIMATION [evidenceName]
+
+
 ### Define Presses
 
 The Cross Examination phase of the game requires a "Press" to be defined for each statement given by the witness.
