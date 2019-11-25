@@ -45,6 +45,51 @@ Example:
 
     "Our school had a saying: $q%1When something smells, it's usually the Butz.%0$q"
 
+## Choices
+
+A choice can be presented to the player with a combination of the `DEFINE` and `CHOICE` commands. Before playing the choice, each option should be defined with what will happen when that choice is selected.
+
+    CHOICE
+        "[choice1Name]" [resultOfChoice1]
+        "[choice2Name]" [resultOfChoice2]
+        "[choice3Name]" [resultOfChoice3]
+        // etc. You may have as few or many choices as you'd like.
+
+Example of usage:
+
+```
+
+DEFINE CorrectHim
+    SPEAK Arin
+        "Ummm, technically? It's with a capital T."
+
+    SPEAK Dan
+        "Was I asking you??"
+
+    GAME_OVER
+END_DEFINE
+
+DEFINE AskAQuestion
+    SPEAK Arin
+        "Is that how that's usually spelled?"
+
+    SPEAK Dan
+        "Oh no, you're right. Sorry about that."
+END_DEFINE
+
+CHOICE
+    "Correct Him" CorrectHim
+    "Ask a question" AskAQuestion
+    "Do nothing" 0
+```
+
+The last option in this example shows 
+
+
+## Fake Choices
+
+These display the same as a choice, but will always continue the script, regardless of what the player actually chose.
+
 ## Exceptions
 
 * Because the entire dialogue is wrapped in quotation marks already, use `$q` when you need to display `"` within the text
