@@ -46,7 +46,7 @@ The commands that definitions are typically used for:
 The following commands are supported for controlling the background displayed during the game.
 
     JUMPCUT [backgroundFileName]
-    CLEAR_LOCATION
+    CLEAR_LOCATION [backgroundFileName]
 
 Note that `backgroundFileName` is expected to correspond with a PNG file name in `/backgrounds`, e.g.:
 
