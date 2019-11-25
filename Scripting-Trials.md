@@ -34,6 +34,21 @@ This animation displays the `sprites/Gavel_#.png` files, while playing `triplega
 
     GAVEL
 
+### Pan the camera from one location to another
+
+This is a court-specific panning animation that supports the following locations:
+
+* COURT_DEFENSE (far left)
+* COURT_WITNESS (middle)
+* COURT_PROSECUTION (far right)
+    
+    PAN [locationToPanFrom] [locationToPanTo]
+
+Example:
+
+    // Pan from the middle to the left side of the screen
+    PAN COURT_WITNESS COURT_DEFENSE
+
 ### Shout (E.g. Objection, Hold It, etc.)
 
 ```
