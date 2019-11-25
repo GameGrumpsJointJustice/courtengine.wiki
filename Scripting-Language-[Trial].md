@@ -22,15 +22,23 @@ Example:
         GAME_OVER
     END_DEFINE
 
-### Raise an objection
-[name] is who is objecting.
+### Shout (E.g. Objection, Hold It, etc.)
 
-    OBJECTION [name]
+```
+SHOUT [characterName] [shoutFileName]
+ 
+    characterName - The character that is doing the shouting. This is used to identify the corresponding sound.
+    shoutFileName - The file name of the PNG in `/sprites/shouts` that should be displayed during the shout.
+```
 
-### Yell "hold it!"
-[name] is who is yelling it.
+Example:
 
-    HOLD_IT [name]
+    // Will display `/sprites/objection.png` while playing `/characters/phoenix/objection.wav`
+    SHOUT Phoenix Objection
+
+    // Will display `/sprites/shouts/holdit.png` while playing `/characters/edgeworth/holdit.wav`
+    SHOUT Edgeworth Holdit
+
 
 ### Cross Examination "Presses"
 
