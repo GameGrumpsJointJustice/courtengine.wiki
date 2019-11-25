@@ -1,4 +1,4 @@
-## Cross-Examination and Definitions
+## Definitions
 
 Similar to Initializations, these *must* be configured prior to their use.
 
@@ -49,7 +49,7 @@ Example:
     // Pan from the middle to the left side of the screen
     PAN COURT_WITNESS COURT_DEFENSE
 
-### Shout (E.g. Objection, Hold It, etc.)
+### Shout (E.g., Objection, Hold It, etc.)
 
 ```
 SHOUT [characterName] [shoutFileName]
@@ -86,12 +86,11 @@ To add the item along with the corresponding animation, use the following comman
 
 The Cross Examination phase of the game requires a "Press" to be defined for each statement given by the witness.
 
-If the press is considered valid (i.e. it won't issue a penalty), you can define it as follows:
+If the press is considered valid (i.e., it won't issue a penalty), you can define it as follows:
 
     DEFINE [internal name for this Press]
         HOLD_IT [character name]
         [Actions that should happen]
-    
     END DEFINE
 
 Example:
@@ -113,7 +112,6 @@ Example:
         JUMPCUT COURT_WITNESS
         SPEAK Gumshoe
             "Just before 4:45, and you won't believe this..."
-    
     END_DEFINE
 
 **Note**: The "Press" actions should end with the camera on the court witness, so that the cross examination should continue.
@@ -148,18 +146,53 @@ Example:
         JUMPCUT COURT_WITNESS
     END_DEFINE
 
-## Cross Examination
+## Witness Event (I.e.,  Witness Testimony, Cross-Examination)
 
-The cross examination phase will be a block formatted like the following:
+Events in which the witness is the main focus, such as when giving their testimony or being cross-examined, will be block formatted with the `WITNESS_EVENT` command, followed by the type of event, `WitnessTestimony` or `CrossExamination`, and additional parameters as follows:
 
-    CROSS_EXAMINATION [name] "[initial text]" [name of failure definition]
-        "[statement 1]" [name of corresponding Press] [conflicting evidence (or 0 if none)]
+### Witness Testimony
+
+    WITNESS_EVENT [type] [witness name] "[initial text]"
+        "[statement 1]"
+        // Additional statements follow the same formatting as statement 1
 
 Example:
 
-    CROSS_EXAMINATION Gumshoe "-- ten minutes is all i need, baby --" CrossExamineFail
-        "the victim died from huffing spraypaint" PressA1 BrokenWineGlass
-        "at 4:30 pm on the 19th" PressA2 0
-        "daniel sexbang was there at the scene of the crime when we arrived!" PressA3 0
+    WITNESS_EVENT WitnessTestimony Sahwit "-- Witness's Account --"
+        "I was going door-to-door, selling subscriptions when I saw a man fleeing an apartment."
+        "I thought he must be in a hurry because he left the door half-open behind him."
+        "Thinking it strange, I looked inside the apartment." 
+        "Then I saw her lying there... A woman... not moving... dead!"
+        "I quailed in fright and found myself unable to go inside."
+        "I thought to call the police immediately!"
+        "However, the phone in her apartment wasn't working."
+        "I went to a nearby park and found a public phone."
+        "I remember the time exactly: It was 1:00 PM."
+        "The man who ran was, without a doubt, the defendant sitting right over there."
 
-Once the correct conflicting evidence is presented, the script will continue on past the `CROSS_EXAMINATION`
+**Note:** At present, `WITNESS_EVENT` does not support changing the background for a given statement.
+
+### Cross-Examination
+
+Cross-examinations follow the same formatting as a witness's testimony, but with additional parameters, namely the failure definition, [presses](#define-presses), and conflicting evidence (that is, the evidence needed to successfully end the cross-examination).
+
+    CROSS_EXAMINATION [name] "[initial text]" [name of failure definition]
+        "[statement 1]" [name of corresponding Press] [conflicting evidence (or 0 if none)]
+        // Additional statements follow the same formatting as statement 1
+
+
+Example:
+
+    WITNESS_EVENT CrossExamination Sahwit "-- Witness's Account --" CrossExamFail
+        "I was going door-to-door, selling subscriptions when I saw a man fleeing an apartment." PressA1 0
+        "I thought he must be in a hurry because he left the door half-open behind him." PressA2 0
+        "Thinking it strange, I looked inside the apartment." PressA3 0
+        "Then I saw her lying there... A woman... not moving... dead!" PressA4 0
+        "I quailed in fright and found myself unable to go inside." PressA5 0
+        "I thought to call the police immediately!" PressA6 0
+        "However, the phone in her apartment wasn't working." PressA7 0
+        "I went to a nearby park and found a public phone." PressA8 0
+        "I remember the time exactly: It was 1:00 PM." PressA9 BlackoutRecord
+        "The man who ran was, without a doubt, the defendant sitting right over there." PressA10 0
+
+Once the correct conflicting evidence is presented, the script will continue on past the `WITNESS_EVENT`.
