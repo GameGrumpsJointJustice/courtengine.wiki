@@ -22,6 +22,18 @@ Example:
         GAME_OVER
     END_DEFINE
 
+### Display full courtroom background with talking heads animation
+
+This animation displays the `sprites/TalkingHead_#.png` files, while playing `mutter.wav`.
+
+    WIDESHOT
+
+### Pound Gavel
+
+This animation displays the `sprites/Gavel_#.png` files, while playing `triplegavel.wav`.
+
+    GAVEL
+
 ### Shout (E.g. Objection, Hold It, etc.)
 
 ```
