@@ -38,7 +38,7 @@ Full list of currently supported commands for easy Ctrl+F findability. Each comm
 * [GAVEL](https://github.com/GameGrumpsJointJustice/courtengine/wiki/Scripting-Trials#pound-gavel)
 * [FADE_TO_BLACK](https://github.com/GameGrumpsJointJustice/courtengine/wiki/Scripting-Basics#background)
 * [SCREEN_SHAKE](https://github.com/GameGrumpsJointJustice/courtengine/wiki/Scripting-Basics#misc-effects)
-* WITNESS_EVENT - TODO: Document this
+* [WITNESS_EVENT](https://github.com/GameGrumpsJointJustice/courtengine/wiki/Scripting-Trials#witness-event-ie--witness-testimony-cross-examination)
 * [CHOICE](https://github.com/GameGrumpsJointJustice/courtengine/wiki/Scripting-Dialogue#choices)
 * [FAKE_CHOICE](https://github.com/GameGrumpsJointJustice/courtengine/wiki/Scripting-Dialogue#choices)
 * INVESTIGATION_MENU - TODO: Document this
