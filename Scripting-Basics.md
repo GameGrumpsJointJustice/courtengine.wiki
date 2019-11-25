@@ -1,4 +1,4 @@
-## Intro
+# Intro
 
 The script for a trial is formatted as a `.script` text file containing only the following:
 
@@ -6,9 +6,25 @@ The script for a trial is formatted as a `.script` text file containing only the
 * Indented lines containing parameters for the previous command
 * Comment lines beginning with `//`, which are ignored by the engine.
 
-A script is expected to start with `SET_SCENE_TYPE [sceneType]` to designate what type of scene it should be. Current options are either INVESTIGATION or TRIAL.
+# Special Commands
 
-A script is currently expected to end with `END_SCENE`, to notify the Game Engine to go to the next script.
+## Select Scene Type
+    
+    SET_SCENE_TYPE [sceneType]
+
+A script is expected to start with this command to designate what type of scene it should be. Current options for sceneType are either INVESTIGATION or TRIAL.
+
+## End Scene
+
+    END_SCENE
+
+This must be the last command in a `.script` file, to notify the Game Engine to go to the next script.
+
+## End the game
+
+    GAME_OVER
+
+If the player has reached a point where the game should be over, this command will bring them to that flow. Currently, this just quits the game.
 
 ## Setting the Scene
 
