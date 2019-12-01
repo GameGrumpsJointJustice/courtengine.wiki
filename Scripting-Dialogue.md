@@ -58,7 +58,6 @@ A choice can be presented to the player with a combination of the `DEFINE` and `
 Example of usage:
 
 ```
-
 DEFINE CorrectHim
     SPEAK Arin
         "Ummm, technically? It's with a capital T."
@@ -83,7 +82,7 @@ CHOICE
     "Do nothing" 0
 ```
 
-The last option in this example shows 
+Using 0 for the result of a choice will tell the script to proceed as normal, instead of redirecting to any other definition.
 
 
 ## Fake Choices
