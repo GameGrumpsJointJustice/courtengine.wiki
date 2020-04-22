@@ -176,7 +176,7 @@ Example:
 
 Cross-examinations follow the same formatting as a witness's testimony, but with additional parameters, namely the failure definition, [presses](#define-presses), and conflicting evidence (that is, the evidence needed to successfully end the cross-examination).
 
-    CROSS_EXAMINATION [name] "[initial text]" [name of failure definition]
+    WITNESS_EVENT CrossExamination [name] "[initial text]" [name of failure definition]
         "[statement 1]" [name of corresponding Press] [conflicting evidence (or 0 if none)]
         // Additional statements follow the same formatting as statement 1
 
